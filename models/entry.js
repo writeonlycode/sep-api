@@ -37,4 +37,6 @@ const EntrySchema = new Schema({
   }
 });
 
+EntrySchema.index({ identifier: 1, archive: 1 }, { unique: true });
+
 export default model("Entry", EntrySchema);
