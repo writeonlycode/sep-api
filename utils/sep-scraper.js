@@ -34,7 +34,7 @@ async function fetchAndScrapeTOC(url, archive) {
       // Insert entry into the database
       console.log("Updating the database...");
       await Entry.findOneAndUpdate(
-        { identifier: entry.identifier, archive: archive },
+        { identifier: entry.identifier, archive: `${archive}` },
         entry,
         {
           upsert: true,
